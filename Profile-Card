@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile Card Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+      background-color: #fdfdfa;
+    }
+
+    .container {
+      width: 45%;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      margin-bottom: 10px;
+      padding: 8px;
+    }
+
+    .card {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      background-color: #f194c3;
+    }
+
+    .like-button {
+      display: inline-flex;
+      align-items: center;
+      background-color: #ffdddd;
+      color: #d10000;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .like-button:hover {
+      background-color: #d80a0a;
+      color: white;
+    }
+
+    .preview {
+      font-style: italic;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Profile Card Generator</h2>
+    <label>Name:</label>
+    <input type="text" id="nameInput" oninput="updatePreview()">
+
+    <label>Job Title:</label>
+    <input type="text" id="jobInput" oninput="updatePreview()">
+
+    <label>Bio:</label>
+    <textarea id="bioInput" rows="3"></textarea>
+
+    <label>Favorite Color:</label>
+    <input type="color" id="colorInput">
+
+    <button onclick="generateCard()">Generate Profile Card</button>
+
+    <div class="preview">
+      <h3>Real-Time Preview</h3>
+      <p>Name: <span id="previewName">—</span></p>
+      <p>Job: <span id="previewJob">—</span></p>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Your Profile Card</h2>
+    <div class="card" id="profileCard">
+      <!-- Generated card will appear here -->
+    </div>
+  </div>
+
+  <script>
+    let likeCount = 0;
+
+    function updatePreview() {
+      document.getElementById("previewName").textContent = document.getElementById("nameInput").value || '—';
+      document.getElementById("previewJob").textContent = document.getElementById("jobInput").value || '—';
+    }
+
+    function generateCard() {
+      const name = document.getElementById("nameInput").value;
+      const job = document.getElementById("jobInput").value;
+      const bio = document.getElementById("bioInput").value;
+      const color = document.getElementById("colorInput").value;
+
+      likeCount = 0; // Reset like count for each new card
+
+      const cardHTML = `
+        <div style="color: ${color};">
+          <h3>${name}</h3>
+          <p>${job}</p>
+          <p>${bio}</p>
+          <button class="like-button" onclick="likeProfile()">❤️ Like</button>
+          <p id="likeCount">0 likes</p>
+        </div>
+      `;
+
+      document.getElementById("profileCard").innerHTML = cardHTML;
+    }
+
+    function likeProfile() {
+      likeCount++;
+      const likeText = likeCount === 1 ? '1 like' : `${likeCount} likes`;
+      document.getElementById("likeCount").textContent = likeText;
+    }
+  </script>
+</body>
+</html>
